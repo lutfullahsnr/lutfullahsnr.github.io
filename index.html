@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lütfullah Şener | Unity Developer</title>
+<meta name="description" content="Lütfullah Şener — Unity & C# oyun geliştirici, bilgisayarlı görü ve veri projeleri. Karabük Üniversitesi Bilgisayar Mühendisliği.">
+<meta property="og:title" content="Lütfullah Şener | Unity Developer">
+<meta property="og:description" content="Unity & C# oyun geliştirme, oyunlaştırma, bilgisayarlı görü ve veri projeleri.">
+<meta property="og:image" content="assets/img/profile.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0F19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%233B82F6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EL%C5%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Tema: koyu slate zemin + tek vurgu ailesi (elektrik mavisi / camgöbeği)
+   - Oyun projeleri:  --blue   (#3B82F6)
+   - AI / veri:       --cyan   (#06B6D4)
+   ===================================================================== */
+:root{
+  --bg:#0B0F19; --bg-2:#0E1422; --surface:#131A2A; --surface-2:#18213A; --surface-3:#1E2943;
+  --line:rgba(148,163,184,.14); --line-2:rgba(148,163,184,.24);
+  --ink:#E6EAF2; --ink-2:#C3CBDA; --muted:#8A96AD;
+  --blue:#3B82F6; --blue-soft:rgba(59,130,246,.14); --cyan:#06B6D4; --cyan-soft:rgba(6,182,212,.14);
+  --accent:var(--blue);
+  --grad:linear-gradient(135deg,#3B82F6 0%,#06B6D4 100%);
+  --radius:16px; --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 32px rgba(0,0,0,.35); --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+  --rail:120px; --maxw:1180px;
+  --font-head:"Inter",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;font-family:var(--font-body);font-weight:400;font-size:17px;line-height:1.7;color:var(--ink-2);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+img{max-width:100%;display:block}
+a{color:inherit}
+strong,b{font-weight:600;color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;margin:0;letter-spacing:-.02em;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+::selection{background:rgba(59,130,246,.35);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+main>section{overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+main{padding-left:var(--rail)}
+
+/* ---------- Üst bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px 16px calc(var(--rail) + 4px);transition:background .25s,box-shadow .25s}
+.topbar.scrolled{background:rgba(11,15,25,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink)}
+.brand .mono{width:36px;height:36px;border-radius:10px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;padding:3px;background:var(--surface)}
+.lang button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-family:var(--font-mono);font-weight:600;font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.menu-btn{display:none;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:10px;width:42px;height:42px;place-items:center}
+
+/* ---------- Numaralı yan gezinme ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;display:flex;align-items:center;pointer-events:none}
+.rail svg{position:absolute;left:0;top:0;height:100%;width:100%;overflow:visible}
+.rail path{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.rail ol{list-style:none;margin:0;padding:0 0 0 30px;display:flex;flex-direction:column;gap:14px;pointer-events:auto}
+.rail a{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
+  background:var(--bg);text-decoration:none;font-family:var(--font-mono);font-weight:500;font-size:13px;color:var(--muted);transition:all .3s}
+.rail a:hover{border-color:var(--blue);color:var(--ink)}
+.rail a .lbl{position:absolute;left:54px;white-space:nowrap;background:var(--surface-3);border:1px solid var(--line-2);color:var(--ink);font-family:var(--font-body);font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;opacity:0;transform:translateX(-6px);transition:.2s;pointer-events:none}
+.rail a:hover .lbl,.rail a:focus-visible .lbl{opacity:1;transform:none}
+.rail a.active{width:54px;height:54px;margin-left:-6px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:17px;box-shadow:0 0 0 6px rgba(59,130,246,.15),0 0 30px rgba(59,130,246,.45)}
+
+/* ---------- Mobil menü ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,6,12,.6);display:none}
+.sheet.open{display:block}
+.sheet nav{position:absolute;right:12px;top:70px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:8px;min-width:250px}
+.sheet a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink)}
+.sheet a span{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.sheet a:hover{background:var(--surface-2)}
+
+/* ---------- Ortak bölüm başlığı ---------- */
+section{position:relative;padding:110px 0}
+section+section{border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:20px;margin-bottom:48px}
+.sec-num{flex:none;width:56px;height:56px;border-radius:14px;background:var(--blue-soft);border:1px solid rgba(59,130,246,.35);color:#93C5FD;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:20px;font-weight:600}
+.sec-num::before{content:"0"}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.deco{display:none}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.55}
+
+/* ---------- Hero ---------- */
+#top{padding-top:140px;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+#top .deco.ring-t{display:block;position:absolute;width:620px;height:620px;right:-180px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.35),transparent 65%);filter:blur(30px);z-index:-1}
+#top .deco.blob{display:block;position:absolute;width:520px;height:520px;left:-160px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 65%);filter:blur(30px);z-index:-1}
+.hero{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:64px;align-items:center}
+.photo-wrap{position:relative}
+.photo-wrap::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--grad);z-index:0}
+.photo-wrap::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(148,163,184,.3);animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:relative;z-index:1;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#d9dde3;border:6px solid var(--bg);box-shadow:var(--shadow-lg)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;color:#93C5FD;background:var(--blue-soft);border:1px solid rgba(59,130,246,.3);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{margin:18px 0 0;font-family:var(--font-mono);font-weight:500;font-size:14px;letter-spacing:.02em;color:var(--cyan)}
+.hero .bio{font-size:clamp(1.02rem,1.5vw,1.15rem);margin:18px 0 0;max-width:640px;color:var(--ink-2)}
+.avail{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:16px 20px;max-width:640px}
+.pulse{flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+.avail b{font-weight:600;font-size:16px;display:block}
+.avail span{font-size:15px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue);background:var(--surface-2)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.35)}
+.btn.primary:hover{background:#2F74E8}
+.btn svg{width:18px;height:18px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px;max-width:720px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--ink)}
+.fact span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+.principles{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.hex{width:48px;height:54px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;color:#fff;font-size:15px}
+.hex.cs{background:var(--blue)}
+.hex.un{background:var(--surface-3)}
+.principles ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.principles li{font-family:var(--font-mono);font-size:12.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--line-2);color:var(--ink-2)}
+
+/* ---------- Kart tabanı ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:border-color .25s}
+.card:hover{border-color:var(--line-2)}
+.card h3{font-size:19px;font-weight:700}
+.card .when{font-family:var(--font-mono);font-weight:500;font-size:13px;color:#93C5FD;margin:8px 0 14px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:6px 0}
+.card li::marker,.exp li::marker{color:var(--blue)}
+
+/* ---------- Eğitim ---------- */
+.edu-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.gpa{margin:18px 0 8px;display:flex;align-items:baseline;gap:10px}
+.gpa b{font-family:var(--font-mono);font-size:36px;font-weight:700;color:var(--ink)}
+.gpa span{color:var(--muted);font-family:var(--font-mono);font-size:14px}
+.bar{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.edu-side{display:grid;gap:20px}
+.cert{display:flex;gap:14px;align-items:flex-start}
+.cert .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:#93C5FD;display:grid;place-items:center}
+.cert .ic svg{width:22px;height:22px}
+
+/* ---------- Deneyim ---------- */
+.exp{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.exp h3{font-size:22px;font-weight:700}
+.exp .when{font-family:var(--font-mono);font-weight:500;font-size:14px;color:#93C5FD;margin:6px 0 20px}
+.exp ul{margin:0;padding-left:22px}
+.exp li{margin:12px 0}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--font-mono);font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.miu{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:16/10;display:grid;place-items:center;text-align:center;font-weight:800;line-height:.95;color:var(--ink);overflow:hidden}
+.miu::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(59,130,246,.32),transparent 65%)}
+.miu>div{position:relative}
+.miu span{display:block;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.04em}
+.miu small{display:block;font-family:var(--font-mono);font-weight:500;font-size:clamp(.9rem,1.6vw,1.1rem);letter-spacing:.4em;margin-top:12px;color:var(--muted)}
+.ref{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.ref h4{font-size:15px;font-family:var(--font-mono);font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px}
+.ref p{margin:0 0 14px;font-size:15px;line-height:1.5}
+.ref p:last-child{margin-bottom:0}
+.ref p b{font-size:16px;display:block}
+.ref a{color:#93C5FD;text-decoration:none}
+.ref a:hover{text-decoration:underline}
+
+/* ---------- Projeler ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-18px 0 34px}
+.filters button{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:9px 16px;font-weight:500;font-size:14.5px;transition:.2s}
+.filters button:hover{border-color:var(--blue);color:var(--ink)}
+.filters button .n{font-family:var(--font-mono);font-size:11.5px;min-width:24px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--surface-3);padding:0 6px}
+.filters button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.filters button[aria-selected="true"] .n{background:rgba(255,255,255,.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.pcard{--accent:var(--blue);position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.pcard.hide{display:none}
+.pnum{position:absolute;z-index:3;left:12px;top:12px;padding:4px 9px;border-radius:7px;background:rgba(11,15,25,.78);backdrop-filter:blur(6px);border:1px solid var(--line-2);color:var(--ink);font-family:var(--font-mono);font-weight:600;font-size:12px}
+.badges{position:absolute;z-index:3;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.badge{font-family:var(--font-mono);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;background:rgba(11,15,25,.78);backdrop-filter:blur(6px);border:1px solid var(--line-2);color:var(--ink)}
+.badge.new{background:var(--blue);border-color:var(--blue);color:#fff}
+.badge.dev{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5);color:#FCD34D}
+.badge.dev i{width:6px;height:6px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 0 rgba(245,158,11,.7);animation:pulseA 1.8s infinite}
+@keyframes pulseA{70%{box-shadow:0 0 0 7px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+.badge.inline{position:static;backdrop-filter:none}
+.badge.award{background:rgba(6,182,212,.18);border-color:rgba(6,182,212,.55);color:#67E8F9}
+.media{position:relative;aspect-ratio:16/10;background:var(--bg-2);overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover .media img{transform:scale(1.035)}
+.media.contain .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55) saturate(1.1)}
+.media.contain img{position:relative;object-fit:contain}
+.media .ph,.mmedia .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--ink);padding:56px 0 18px;
+  background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 55%),linear-gradient(160deg,var(--surface-2),var(--bg-2))}
+.media .ph b,.mmedia .ph b{display:block;color:var(--ink);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.2;padding:0 28px;text-wrap:balance}
+.media .ph small,.mmedia .ph small{display:inline-block;font-family:var(--font-mono);font-size:12px;margin-top:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--line-2);color:var(--muted)}
+.media .play{position:absolute;z-index:2;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(59,130,246,.9);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.media .play svg{width:22px;height:22px;color:#fff;margin-left:3px}
+.pbody{padding:20px 22px 18px;display:flex;flex-direction:column;flex:1}
+.kicker{font-family:var(--font-mono);font-weight:500;font-size:12px;letter-spacing:.02em;color:var(--accent)}
+.pbody h3{font-size:20px;font-weight:700;margin:6px 0 10px}
+.pbody p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.tags .chip{font-size:11.5px;padding:3px 8px}
+.pfoot{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;padding:7px 11px;border-radius:8px;border:1px solid var(--line-2);color:var(--ink-2);text-decoration:none;transition:.2s}
+.lnk:hover{border-color:var(--accent);color:var(--ink)}
+.lnk.live{background:var(--accent);border-color:var(--accent);color:#fff}
+.lnk.live:hover{color:#fff;filter:brightness(1.1)}
+.lnk svg{width:15px;height:15px}
+.more{border:0;background:none;font-weight:600;font-size:14px;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center;padding:6px 0;white-space:nowrap}
+.more:hover{color:var(--accent)}
+
+/* ---------- Modal ---------- */
+dialog{border:1px solid var(--line-2);padding:0;border-radius:18px;width:min(980px,94vw);max-height:92vh;box-shadow:var(--shadow-lg);overflow:hidden;background:var(--surface);color:var(--ink-2)}
+dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(4px)}
+.mwrap{display:grid;grid-template-columns:1.15fr 1fr;max-height:92vh}
+.mmedia{background:#05080F;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:auto}
+.mmedia .frame{position:relative;aspect-ratio:16/9;background:#05080F}
+.mmedia .frame iframe,.mmedia .frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.mmedia .ph{position:relative;inset:auto;aspect-ratio:16/9;padding:0}
+.mtext{padding:34px 32px;overflow:auto;border-top:3px solid var(--accent)}
+.mtext h3{font-size:28px;font-weight:800;margin:8px 0 14px}
+.mtext p{margin:0 0 14px;font-size:16px}
+.mtext .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px;margin:18px 0;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:10px}
+.mtext .meta dt{font-family:var(--font-mono);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.mtext .meta dd{margin:0;color:var(--ink)}
+.mclose{position:absolute;right:14px;top:14px;z-index:5;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink);display:grid;place-items:center;font-size:22px;line-height:1}
+.mclose:hover{border-color:var(--blue)}
+
+/* ---------- Yetkinlikler ---------- */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.skill::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.85}
+.skill h3{font-size:16.5px;font-weight:700;margin-bottom:14px}
+.skill .chips{display:flex;flex-wrap:wrap;gap:7px}
+
+/* ---------- Başarılar & Sertifikalar ---------- */
+.timeline{position:relative;margin:0;padding:0 0 0 34px;list-style:none;max-width:860px}
+.timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--blue),var(--cyan),transparent)}
+.timeline li{position:relative;margin:0 0 18px;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .25s}
+.timeline li:hover{border-color:var(--line-2)}
+.timeline li::before{content:"";position:absolute;left:-29px;top:24px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 12px rgba(59,130,246,.6)}
+.timeline .yr{font-family:var(--font-mono);font-weight:500;font-size:12.5px;color:#93C5FD}
+.timeline h3{font-size:17.5px;font-weight:700;margin:4px 0 4px}
+.timeline p{margin:0;font-size:15.5px;color:var(--ink-2)}
+
+/* ---------- İletişim ---------- */
+#iletisim{overflow:hidden}
+#iletisim .deco{display:block;position:absolute;width:640px;height:640px;right:-200px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 65%);filter:blur(30px);z-index:-1}
+.contact{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:64px;align-items:center}
+.pill{position:relative;border-radius:999px;overflow:hidden;aspect-ratio:3/4;background:#d9dde3;border:6px solid var(--bg);outline:1px solid rgba(59,130,246,.55);outline-offset:8px;box-shadow:var(--shadow-lg)}
+.pill img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.contact h2{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.04}
+.contact .lead{font-size:18px;max-width:620px;margin:20px 0 26px}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px}
+.citem{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--surface);transition:.2s;min-width:0}
+.citem:hover{border-color:var(--blue);transform:translateY(-2px);background:var(--surface-2)}
+.citem .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue-soft);color:#93C5FD;display:grid;place-items:center}
+.citem .ic svg{width:19px;height:19px}
+.citem small{display:block;font-size:12.5px;color:var(--muted);line-height:1.2}
+.citem span{display:block;font-weight:600;font-size:14.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iye{margin-top:20px;max-width:680px;font-size:15px;color:var(--ink-2);padding:14px 18px;border-radius:12px;background:var(--cyan-soft);border:1px solid rgba(6,182,212,.3)}
+footer{padding:36px 0 50px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--surface-3);border:1px solid var(--line-2);color:var(--ink);padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Görünme animasyonu ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Duyarlı tasarım ---------- */
+@media (max-width:1100px){
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1023px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .menu-btn{display:grid}
+  .topbar{padding:12px 16px}
+  .hero,.contact,.exp,.edu-grid,.mwrap{grid-template-columns:1fr}
+  .hero{gap:40px}
+  .photo-wrap{max-width:260px;margin:18px auto 0;width:calc(100% - 36px)}
+  .pill{max-width:260px;width:calc(100% - 28px);margin:12px auto 0}
+  #top{padding-top:110px}
+  .mmedia{max-height:42vh}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .container{padding:0 18px}
+  section{padding:80px 0}
+  .sec-head{gap:14px;margin-bottom:32px}
+  .sec-num{width:46px;height:46px;font-size:16px;border-radius:12px}
+  .grid{grid-template-columns:1fr}
+  .skills,.clist{grid-template-columns:1fr}
+  .brand .name{display:none}
+  .mtext{padding:26px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG ikon seti (genel ikonlar; marka logosu kullanılmadı) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6.6 3.5 9 3l1.6 4.2-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2L21 15l-.5 2.4A2.5 2.5 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6 2.5 2.5 0 0 1 6.6 3.5Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-2 2-3 3.5-3s2.9 1 3.5 3M14.5 10h4M14.5 13.5h3"/></g></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7h10a5 5 0 0 1 5 5 4 4 0 0 1-7 2.6H9A4 4 0 0 1 2 12a5 5 0 0 1 5-5Z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Lütfullah Şener"><span class="mono">LŞ</span><span class="name">Lütfullah Şener</span></a>
+  <div class="top-actions">
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Menü" aria-expanded="false"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<!-- Masaüstü: Canva'daki numaralı daire gezinmesi -->
+<nav class="rail" id="rail" aria-label="Bölümler">
+  <svg viewBox="0 0 132 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M70 -20 Q 175 500 70 1020" vector-effect="non-scaling-stroke"/></svg>
+  <ol id="railList"></ol>
+</nav>
+
+<div class="sheet" id="sheet"><nav id="sheetList" aria-label="Bölümler"></nav></div>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" data-accent="var(--blue)">
+  <div class="deco ring-l"></div><div class="deco ring-t"></div><div class="deco blob"></div><div class="deco thin"></div>
+  <div class="container hero">
+    <div class="photo-wrap reveal">
+      <div class="photo"><img src="assets/img/profile.jpg" alt="Lütfullah Şener" width="1555" height="2048"></div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">&lt;/&gt; <span data-i18n="hero.eyebrow">Karabük Üniversitesi · Bilgisayar Mühendisliği</span></div>
+      <h1>Lütfullah Şener<br><span class="accent">Unity Developer</span></h1>
+      <p class="role" data-i18n="hero.role">Oyun Geliştirme · Oyunlaştırma · Bilgisayarlı Görü</p>
+      <p class="bio" data-i18n="hero.bio">Unity ve C# ile 2 yılı aşkın süredir oyun projeleri geliştiriyorum. Odak noktam; temiz kod mimarisiyle çalışan, optimize edilmiş ve ölçeklenebilir oyun mekanikleri tasarlamak. Son dönemde bu deneyimi bilgisayarlı görü ve veri bilimiyle birleştirerek web kamerasıyla oynanan terapi oyunları ve mekansal karar destek sistemleri geliştiriyorum.</p>
+
+      <div class="avail">
+        <span class="pulse" aria-hidden="true"></span>
+        <div><b data-i18n="hero.availT">2027 Bahar Dönemi İş Yeri Eğitimi için hazırım</b>
+          <span data-i18n="hero.availD">4 ay · Tam zamanlı · SGK primleri üniversitem tarafından karşılanır</span></div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="#projeler"><span data-i18n="hero.ctaProjects">Projeleri İncele</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="mailto:lutfullahsener06@gmail.com"><svg><use href="#i-mail"/></svg><span data-i18n="hero.ctaMail">E-posta Gönder</span></a>
+        <!-- CV butonu: assets/cv/Lutfullah_Sener_CV.pdf dosyası eklenince otomatik görünür -->
+        <a class="btn" id="cvBtn" href="assets/cv/Lutfullah_Sener_CV.pdf" download hidden><svg><use href="#i-down"/></svg><span data-i18n="hero.ctaCv">CV İndir</span></a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>3.07</b><span data-i18n="facts.gpa">GNO / 4.00</span></div>
+        <div class="fact"><b>2027</b><span data-i18n="facts.grad">Haziran mezuniyet</span></div>
+        <div class="fact"><b>1 <span data-i18n="facts.yr" style="display:inline;font-size:inherit;color:inherit">yıl</span></b><span data-i18n="facts.miu">Miu Games deneyimi</span></div>
+        <div class="fact"><b>#1</b><span data-i18n="facts.jam">KBU Game Jam 26</span></div>
+      </div>
+
+      <div class="principles">
+        <div class="hex cs" aria-label="C#">C#</div>
+        <div class="hex un" aria-label="Unity">U</div>
+        <ul><li>OOP</li><li>Design Patterns</li><li>SOLID Principles</li><li>Git Version Control</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 1 · EĞİTİM ===================== -->
+<section id="egitim" data-accent="var(--blue)">
+  <div class="deco"></div>
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-num">1</div><h2 data-i18n="nav.edu">Eğitim</h2></div>
+    <div class="edu-grid">
+      <article class="card reveal">
+        <h3 data-i18n="edu.uniT">Karabük Üniversitesi · Bilgisayar Mühendisliği (Lisans)</h3>
+        <div class="when" data-i18n="edu.uniW">2022 – Halen · 4. Sınıf · Mezuniyet: Haziran 2027</div>
+        <div class="gpa"><b>3.07</b><span>/ 4.00 GNO</span></div>
+        <div class="bar" aria-hidden="true"><i data-w="76.75"></i></div>
+        <ul style="margin-top:18px">
+          <li data-i18n="edu.uni1">Veri Yapıları, Algoritmalar, Nesne Yönelimli Programlama (OOP) ve Yazılım Mimarisi dersleriyle güçlü bir teorik altyapı.</li>
+          <li data-i18n-html="edu.uni2"><strong>TÜBİTAK 2209-A</strong> kapsamında oyunlaştırılmış pediatrik telerehabilitasyon projesi.</li>
+        </ul>
+      </article>
+      <div class="edu-side">
+        <article class="card reveal">
+          <h3 data-i18n="edu.gT">Google Oyun ve Uygulama Akademisi</h3>
+          <div class="when" data-i18n="edu.gW">Unity Oyun Geliştirme & Girişimcilik Eğitimi · 2023 – 2024</div>
+          <ul>
+            <li data-i18n="edu.g1">Unity ve C# üzerine 9 aylık, 400+ saatlik yoğun teknik eğitim programı başarıyla tamamlandı.</li>
+            <li data-i18n="edu.g2">Google & Girişimcilik Vakfı ortaklığındaki Ideathon ve Game Jam etkinliklerinde proje geliştirme ve takım çalışması.</li>
+            <li data-i18n="edu.g3">Yapay zekâ destekli oyun prototipleme süreçlerinde uygulama geliştirme.</li>
+          </ul>
+        </article>
+        <article class="card cert reveal">
+          <div class="ic"><svg><use href="#i-award"/></svg></div>
+          <div><h3 data-i18n="edu.btkT">BTK Akademi · Python Sertifikası</h3>
+          <p style="margin:6px 0 0;font-size:16px" data-i18n="edu.btkD">Python ile programlama temelleri; bilgisayarlı görü ve veri projelerimin dayanağı.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2 · DENEYİM ===================== -->
+<section id="deneyim" data-accent="var(--blue)">
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-num">2</div><h2 data-i18n="nav.exp">Profesyonel Deneyim</h2></div>
+    <div class="exp">
+      <div class="reveal">
+        <h3>Miu Games | Unity Game Developer</h3>
+        <div class="when" data-i18n="exp.when">Aralık 2024 – Aralık 2025 · 1 yıl · Unity & Node.js</div>
+        <ul>
+          <li data-i18n-html="exp.b1"><strong>Çoklu Platform Geliştirme:</strong> Mobil (iOS/Android), WebGL ve PC (Steam) platformlarında yayınlanan 4 farklı ticari projenin uçtan uca geliştirme süreçlerinde görev aldım.</li>
+          <li data-i18n-html="exp.b2"><strong>Full-Stack Oyunlaştırma Çözümleri:</strong> Şirketler için geliştirilen kurumsal oyunlarda (Parolla, Alfa Petek); Unity oyun istemcisinin yanı sıra <strong>Node.js backend</strong>, <strong>veritabanı</strong> ve <strong>web admin paneli</strong> altyapılarını sıfırdan kurdum.</li>
+          <li data-i18n-html="exp.b3"><strong>Teknik Araç & Editör Geliştirme:</strong> Oyun üretim hızını artırmak için özel <strong>Level Editörleri</strong> (War Sort) ve otonom karar veren NPC (bot) algoritmalarını kurumsal projelere entegre ettim.</li>
+        </ul>
+        <div class="stack"><span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Node.js</span><span class="chip">REST API</span><span class="chip">WebGL</span><span class="chip">iOS / Android</span><span class="chip">Steam</span></div>
+      </div>
+      <aside class="reveal">
+        <div class="miu" aria-label="Miu Games"><div><span>MIU</span><small>GAMES</small></div></div>
+        <div class="ref">
+          <h4 data-i18n="exp.ref">Referans</h4>
+          <p><b>Mert Çöp</b><span data-i18n="exp.ref1">Kurucu Ortak, Miu Games Studio · Kurucu, Aron Technology</span><br>
+            <a href="https://linkedin.com/in/mertcop" target="_blank" rel="noopener" data-i18n="exp.li">LinkedIn Profili</a></p>
+          <p><b>Sadık Halaç</b><span data-i18n="exp.ref2">İletişim bilgisi talep üzerine paylaşılır.</span></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 · PROJELER ===================== -->
+<section id="projeler" data-accent="var(--blue)">
+  <div class="deco"></div>
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-num">3</div><div><h2 data-i18n="nav.projects">Projeler</h2><p data-i18n="proj.sub">Kartlara tıklayarak detayları, oynanış videolarını ve bağlantıları görebilirsiniz.</p></div></div>
+    <div class="filters" role="tablist" aria-label="Proje filtresi" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===================== 4 · YETKİNLİKLER ===================== -->
+<section id="yetkinlikler" data-accent="var(--blue)">
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-num">4</div><h2 data-i18n="nav.skills">Yetkinlikler</h2></div>
+    <div class="skills">
+      <div class="skill reveal"><h3 data-i18n="sk.game">Oyun Geliştirme</h3><div class="chips">
+        <span class="chip">Unity (2D/3D)</span><span class="chip">C#</span><span class="chip">URP & Light 2D</span><span class="chip">2D Physics</span><span class="chip">Object Pooling</span><span class="chip">Procedural Generation</span><span class="chip">Level Editor Tools</span><span class="chip">Enemy AI</span><span class="chip">AdMob</span></div></div>
+      <div class="skill reveal"><h3 data-i18n="sk.web">Backend & Web</h3><div class="chips">
+        <span class="chip">Node.js</span><span class="chip">REST API</span><span class="chip" data-i18n="sk.db">Veritabanı</span><span class="chip">Admin Panel</span><span class="chip">WebGL</span><span class="chip">UDP Socket</span></div></div>
+      <div class="skill reveal"><h3 data-i18n="sk.ai">AI, Görüntü İşleme & Veri</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">MediaPipe</span><span class="chip">OpenCV</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Ridge Regression</span><span class="chip" data-i18n="sk.spatial">Mekansal Analiz</span></div></div>
+      <div class="skill reveal"><h3 data-i18n="sk.eng">Yazılım Prensipleri & Yayın</h3><div class="chips">
+        <span class="chip">OOP</span><span class="chip">Design Patterns</span><span class="chip">SOLID</span><span class="chip">Git</span><span class="chip">App Store</span><span class="chip">Google Play (AAB)</span><span class="chip">Steam</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5 · BAŞARILAR & SERTİFİKALAR ===================== -->
+<section id="basarilar" data-accent="var(--blue)">
+  <div class="container">
+    <div class="sec-head reveal"><div class="sec-num">5</div><h2 data-i18n="nav.awards">Başarılar & Sertifikalar</h2></div>
+    <ol class="timeline">
+      <li class="reveal"><div class="yr">2026</div><h3 data-i18n="tl.jamT">KBU Game Jam 26 · Birincilik Ödülü</h3><p data-i18n="tl.jamD">“The Mystery of Souls” ile 3 kişilik ekipte, 48 saatte · Unity Developer & Game Designer</p></li>
+      <li class="reveal"><div class="yr">2026</div><h3 data-i18n="tl.tubT">TÜBİTAK 2209-A Araştırma Projesi</h3><p data-i18n="tl.tubD">Oyunlaştırılmış Pediatrik Telerehabilitasyon Sistemi · MediaPipe + OpenCV + Unity · Geliştirme aşamasında</p></li>
+      <li class="reveal"><div class="yr">2026</div><h3 data-i18n="tl.bugT">BugMan · Solo Mobil Oyun</h3><p data-i18n="tl.bugD">Google Play için imzalı AAB derlemesi ve canlı AdMob entegrasyonu</p></li>
+      <li class="reveal"><div class="yr">2024 – 2025</div><h3 data-i18n="tl.miuT">Miu Games · Unity Game Developer</h3><p data-i18n="tl.miuD">iOS, Android, WebGL ve Steam'de 4 ticari proje</p></li>
+      <li class="reveal"><div class="yr">2023 – 2024</div><h3 data-i18n="tl.gT">Google Oyun ve Uygulama Akademisi</h3><p data-i18n="tl.gD">9 ay · 400+ saat Unity & C# eğitimi · Game Jam ve Ideathon</p></li>
+      <li class="reveal"><div class="yr" data-i18n="tl.certYr">Sertifika</div><h3 data-i18n="tl.btkT">BTK Akademi · Python Sertifikası</h3><p data-i18n="tl.btkD">Python programlama temelleri</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 6 · İLETİŞİM ===================== -->
+<section id="iletisim" data-accent="var(--blue)">
+  <div class="deco"></div>
+  <div class="container contact">
+    <div class="pill reveal"><img src="assets/img/profile.jpg" alt="Lütfullah Şener" loading="lazy" width="1555" height="2048"></div>
+    <div class="reveal">
+      <h2 data-i18n-html="ct.title">Birlikte<br>Çalışalım</h2>
+      <p class="lead" data-i18n="ct.lead">Vakit ayırıp incelediğiniz için teşekkür ederim. Projelerinizde değer yaratmak ve ekibinizin bir parçası olmak için hazırım.</p>
+      <div class="clist">
+        <a class="citem" href="mailto:lutfullahsener06@gmail.com" id="mailItem"><span class="ic"><svg><use href="#i-mail"/></svg></span><div style="min-width:0"><small data-i18n="ct.mail">E-posta (kopyalamak için tıkla)</small><span>lutfullahsener06@gmail.com</span></div></a>
+        <a class="citem" href="tel:+905467656033"><span class="ic"><svg><use href="#i-phone"/></svg></span><div><small data-i18n="ct.phone">Telefon</small><span>+90 546 765 60 33</span></div></a>
+        <a class="citem" href="https://linkedin.com/in/lutfullahsener" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-user"/></svg></span><div><small>LinkedIn</small><span>/in/lutfullahsener</span></div></a>
+        <a class="citem" href="https://github.com/lutfullahsnr" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-code"/></svg></span><div><small>GitHub</small><span>/lutfullahsnr</span></div></a>
+      </div>
+      <p class="iye" data-i18n-html="ct.iye"><strong>İş Yeri Eğitimi:</strong> 2027 Bahar Dönemi boyunca 4 ay tam zamanlı çalışabilirim. Zorunlu eğitim kapsamında SGK primlerim üniversitem tarafından karşılanır.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="container">© <span id="yr">2026</span> Lütfullah Şener · <span data-i18n="ft">Unity & C# ile tasarlanan oyunlar, web için de özenle.</span></div></footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <button class="mclose" type="button" id="mClose" aria-label="Kapat">×</button>
+  <div class="mwrap" id="mBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   PROJE VERİSİ — yeni proje eklemek / medya bağlamak için yalnızca burayı düzenle.
+
+   media.cover   : assets/projects/<slug>/cover.jpg   (kapak, 16:10 önerilir)
+   media.gif     : assets/projects/<slug>/gameplay.gif (opsiyonel oynanış GIF'i)
+   media.gallery : ["assets/projects/<slug>/1.jpg", ...] (opsiyonel ek ekran görüntüleri)
+   media.youtube : YouTube video ID'si (ör. "dQw4w9WgXcQ") — detay penceresinde gömülür
+   media.fit     : "cover" | "contain" (dikey ekran görüntüleri için "contain")
+   links         : boş bırakılan bağlantı butonları otomatik gizlenir
+   ===================================================================== */
+const PROJECTS = [
+  {
+    slug: "bugman", accent: "var(--blue)", cats: ["game"], isNew: true, year: "2026",
+    media: { cover: "assets/projects/bugman/cover.jpg", gif: "assets/projects/bugman/gameplay.gif", youtube: "", fit: "contain" },
+    links: { playstore: "", youtube: "", github: "" },
+    tags: ["Unity 2D", "C#", "URP", "Light 2D", "AdMob", "Android AAB"],
+    tr: { title: "BugMan", kicker: "Solo Proje · Mobil Bulmaca",
+      short: "URP ve Light 2D dinamik ışıklandırmasının oynanışın merkezinde olduğu grid tabanlı mobil bulmaca oyunu.",
+      body: ["Tasarımdan yayına hazırlığa kadar **tek başıma** geliştirdiğim bu projede, Unity 2D **URP & Light 2D** ile ışık ve gölgeyi doğrudan bir **bulmaca mekaniğine** dönüştürdüm.",
+             "**Grid tabanlı** seviye yapısı üzerine kurulan oyun için **Google Play Store'a uygun imzalı AAB** derlemesini hazırladım ve **AdMob** reklam entegrasyonunu canlı olarak çalışır hâle getirdim."],
+      role: "Solo Developer (tasarım, programlama, yayın)", platform: "Android (Google Play)" },
+    en: { title: "BugMan", kicker: "Solo Project · Mobile Puzzle",
+      short: "A grid-based mobile puzzle game where dynamic URP & Light 2D lighting sits at the core of the gameplay.",
+      body: ["I built this project **solo**, from design to release preparation, turning light and shadow into a core **puzzle mechanic** with Unity 2D **URP & Light 2D**.",
+             "On top of a **grid-based** level structure, I prepared a **signed AAB build for the Google Play Store** and shipped a live **AdMob** ad integration."],
+      role: "Solo Developer (design, programming, release)", platform: "Android (Google Play)" }
+  },
+  {
+    slug: "telerehab", accent: "var(--cyan)", cats: ["game", "ai"], isNew: true, inDev: true, year: "2026",
+    media: { cover: "assets/projects/telerehab/cover.jpg", gif: "assets/projects/telerehab/demo.gif", youtube: "", fit: "contain" },
+    links: { youtube: "", github: "" },
+    tags: ["Python", "MediaPipe", "OpenCV", "UDP 30 Hz", "Unity", "C#"],
+    tr: { title: "Oyunlaştırılmış Pediatrik Telerehabilitasyon", kicker: "TÜBİTAK 2209-A Projesi · Geliştirme Aşamasında",
+      short: "Aktif geliştirme aşamasında: standart bir web kamerasıyla eklem açılarını gerçek zamanlı ölçüp Unity'deki terapi oyunlarını kontrol eden sistem.",
+      body: ["**TÜBİTAK 2209-A** kapsamında yürüttüğüm bu projede, ek donanım gerektirmeden **standart bir web kamerası** üzerinden **Python, MediaPipe ve OpenCV** ile vücut iskeletini takip ederek **gerçek zamanlı eklem açısı kinematiği** hesaplayan bir hat kurdum.",
+             "Hesaplanan açılar **30 Hz UDP soketi** üzerinden **Unity**'ye aktarılıyor ve çocuklar için tasarlanan **terapi oyunlarını** doğrudan kontrol ediyor; böylece egzersiz tekrarları oyun içi ilerlemeye dönüşüyor.",
+             "**Durum:** Proje şu anda **aktif geliştirme aşamasındadır**; çekirdek görüntü işleme hattı ve Unity bağlantısı üzerinde çalışmalar sürmektedir."],
+      role: "Proje yürütücüsü · Python & Unity geliştirme", platform: "PC + Web kamerası" },
+    en: { title: "Gamified Pediatric Telerehabilitation", kicker: "TÜBİTAK 2209-A Project · In Development",
+      short: "In active development: a system that measures joint angles in real time from a standard webcam and uses them to control therapy games in Unity.",
+      body: ["In this **TÜBİTAK 2209-A** research project, I built a pipeline that tracks the body skeleton from a **standard webcam** with **Python, MediaPipe and OpenCV** — no extra hardware — and computes **real-time joint-angle kinematics**.",
+             "The angles are streamed to **Unity** over a **30 Hz UDP socket** and directly drive **therapy games** designed for children, turning exercise repetitions into in-game progress.",
+             "**Status:** The project is currently **in active development**; work on the core vision pipeline and the Unity integration is ongoing."],
+      role: "Project lead · Python & Unity development", platform: "PC + Webcam" }
+  },
+  {
+    slug: "the-mystery-of-souls", accent: "var(--blue)", cats: ["game"], isNew: true, award: true, year: "2026",
+    media: { cover: "assets/projects/the-mystery-of-souls/cover.jpg", gif: "assets/projects/the-mystery-of-souls/gameplay.gif", youtube: "", fit: "cover" },
+    links: { itch: "", youtube: "", github: "" },
+    tags: ["Unity 2D", "C#", "Co-op", "Puzzle Platformer", "Game Design"],
+    tr: { title: "The Mystery of Souls", kicker: "KBU Game Jam 26 · 1.'lik Ödülü",
+      short: "3 kişilik ekiple 48 saatte geliştirilen ve birincilik kazanan 2D co-op bulmaca platform oyunu.",
+      body: ["**KBU Game Jam 26**'da **3 kişilik** ekibimizle **48 saatte** geliştirdiğimiz ve **birincilik ödülü** kazanan 2D **co-op bulmaca platform** oyunu.",
+             "Ekipte **Unity Developer & Game Designer** olarak oyun mekaniklerini, iki oyuncunun birlikte çözmesi gereken bulmaca kurgusunu ve seviye tasarımını üstlendim."],
+      role: "Unity Developer & Game Designer (3 kişilik ekip)", platform: "PC" },
+    en: { title: "The Mystery of Souls", kicker: "KBU Game Jam 26 · 1st Place",
+      short: "A 2D co-op puzzle platformer built by a team of 3 in 48 hours — winner of the jam.",
+      body: ["A 2D **co-op puzzle platformer** our **3-person** team built in **48 hours** at **KBU Game Jam 26**, winning **first place**.",
+             "As **Unity Developer & Game Designer**, I owned the game mechanics, the puzzle flow two players must solve together, and the level design."],
+      role: "Unity Developer & Game Designer (team of 3)", platform: "PC" }
+  },
+  {
+    slug: "kahramankazan-dss", accent: "var(--cyan)", cats: ["ai"], isNew: true, year: "2026",
+    media: { cover: "assets/projects/kahramankazan-dss/cover.jpg", gif: "", youtube: "", fit: "contain" },
+    links: { live: "https://kahramankazan-land-valuation-dss.streamlit.app/", github: "" },
+    tags: ["Python", "Pandas", "Scikit-learn", "Ridge Regression", "Streamlit"],
+    tr: { title: "Kahramankazan Arsa Değerleme KDS", kicker: "Karar Destek Sistemi · Veri Bilimi",
+      short: "9.836 hücreli mekansal grid üzerinde arsa değerlerini tahmin eden ve senaryo simülasyonu sunan karar destek sistemi.",
+      body: ["**Python, Pandas ve Scikit-learn** ile Kahramankazan ilçesini **9.836 hücreli bir mekansal grid** olarak modelledim ve her imar türü için ayrı kurulan **imar segmentli Ridge regresyon** modelleri geliştirdim.",
+             "Log ölçekteki tahminleri gerçek fiyat ölçeğine geri taşırken oluşan sapmayı **Duan smearing düzeltmesi** ile giderdim. Sistem, varsayımların değiştirilerek değer etkisinin görülebildiği **etkileşimli bir senaryo simülasyonu** sunuyor."],
+      role: "Veri modelleme & yazılım geliştirme", platform: "Python · Streamlit (web)" },
+    en: { title: "Kahramankazan Land Valuation DSS", kicker: "Decision Support System · Data Science",
+      short: "A decision support system that estimates land values on a 9,836-cell spatial grid and offers scenario simulation.",
+      body: ["Using **Python, Pandas and Scikit-learn**, I modelled the Kahramankazan district as a **9,836-cell spatial grid** and built **zoning-segmented Ridge regression** models, one per zoning type.",
+             "I corrected the retransformation bias from log-scale predictions back to real prices with **Duan's smearing estimator**. The system offers an **interactive scenario simulation** to explore how changing assumptions affects value."],
+      role: "Data modelling & software development", platform: "Python · Streamlit (web)" }
+  },
+  {
+    slug: "war-sort", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/war-sort/cover.jpg", gif: "", youtube: "", fit: "contain" },
+    links: { appstore: "https://apps.apple.com/app/war-sort/id6745721031" },
+    tags: ["Unity", "C#", "iOS", "Merge", "Level Editor"],
+    tr: { title: "War Sort", kicker: "Miu Games · Solo Developer",
+      short: "Merge mekanikleri, dinamik hasar hesaplama ve dalga tabanlı düşman sistemleriyle App Store'da yayında olan mobil oyun.",
+      body: ["**Miu Games** bünyesinde geliştirilen War Sort projesinde **Tek Geliştirici (Solo Developer)** olarak görev aldım. **Merge mekanikleri**, **dinamik hasar hesaplama** sistemleri ve **dalga tabanlı (wave-based) düşman spawn** algoritmalarını sıfırdan inşa ettim.",
+             "İçerik üretimini hızlandırmak için ekibe özel bir **Level Editör** aracı geliştirdim. Proje, tüm temel mekaniklerin ve oyun döngüsünün doğrulandığı **MVP** aşamasına getirilerek teslim edildi."],
+      role: "Solo Developer", platform: "iOS (App Store)" },
+    en: { title: "War Sort", kicker: "Miu Games · Solo Developer",
+      short: "A mobile game live on the App Store, featuring merge mechanics, dynamic damage calculation and wave-based enemies.",
+      body: ["At **Miu Games**, I was the **solo developer** on War Sort, building the **merge mechanics**, **dynamic damage calculation** and **wave-based enemy spawn** algorithms from scratch.",
+             "To speed up content production I built a custom **Level Editor** tool for the team. The project was delivered at the **MVP** stage with all core mechanics and the game loop validated."],
+      role: "Solo Developer", platform: "iOS (App Store)" }
+  },
+  {
+    slug: "chefs-journey", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/chefs-journey/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    // Steam linkini yayından önce kontrol et
+    links: { steam: "https://store.steampowered.com/app/3562990/" },
+    tags: ["Unity", "C#", "Simulation", "Inventory", "UI", "Steam"],
+    tr: { title: "Chef's Journey", kicker: "Miu Games · Simülasyon (PC)",
+      short: "Sipariş yönetimi ve zamanlamaya dayalı mutfak simülasyonu; MVP'den Steam yayın sürecine kadar.",
+      body: ["**Miu Games** bünyesinde geliştirilen bu simülasyon oyununda; **envanter sistemi**, **pişirme algoritmaları** ve **UI etkileşimlerinin** kodlanmasını üstlendim.",
+             "Projenin **MVP** aşamasından **Steam yayın** sürecine kadar olan tüm teknik geliştirmelerinde aktif rol aldım."],
+      role: "Unity Developer", platform: "PC (Steam)" },
+    en: { title: "Chef's Journey", kicker: "Miu Games · Simulation (PC)",
+      short: "A fast-paced kitchen simulation built around orders and timing — from MVP to Steam release.",
+      body: ["In this **Miu Games** simulation title, I coded the **inventory system**, **cooking algorithms** and **UI interactions**.",
+             "I took an active role in all technical development from the **MVP** stage through the **Steam release** process."],
+      role: "Unity Developer", platform: "PC (Steam)" }
+  },
+  {
+    slug: "parolla", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/parolla/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    links: {},
+    tags: ["Unity", "C#", "REST API", "Node.js", "Admin Panel", "Gamification"],
+    tr: { title: "Parolla", kicker: "Kurumsal Eğitim Oyunu · Full-Stack",
+      short: "Unity oyun istemcisini REST API'lerle kendi yazdığım yönetim paneline bağlayan hibrit kurumsal eğitim oyunu.",
+      body: ["Kurumsal eğitimler için tasarlanan bu projede, oyun ve web teknolojilerini entegre eden **hibrit bir yapı** kurdum. Unity (C#) ile geliştirdiğim oyun arayüzünü, **REST API**'ler aracılığıyla kendi yazdığım **Yönetim Paneli**'ne bağladım.",
+             "Bu dinamik yapı, şirketlere oryantasyon süreçlerinde **%100 özelleştirilebilir** bir içerik yönetimi ve interaktif bir kullanıcı deneyimi sundu."],
+      role: "Full-Stack Unity Developer", platform: "Web / Kurumsal" },
+    en: { title: "Parolla", kicker: "Corporate Training Game · Full-Stack",
+      short: "A hybrid corporate training game connecting a Unity client to an admin panel I built, via REST APIs.",
+      body: ["Designed for corporate training, this project combines game and web technologies in a **hybrid architecture**. I connected the Unity (C#) game client to an **Admin Panel** I wrote myself through **REST APIs**.",
+             "This gave companies **100% customizable** content management and an interactive experience for their onboarding programs."],
+      role: "Full-Stack Unity Developer", platform: "Web / Corporate" }
+  },
+  {
+    slug: "alfa-petek", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/alfa-petek/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    links: {},
+    tags: ["Unity", "WebGL", "Bot AI", "Server", "Gamification"],
+    tr: { title: "Alfa Petek", kicker: "Kurumsal Bilgi Yarışması · WebGL",
+      short: "Parolla ile aynı ekosistemde çalışan, bot rakipli web tabanlı kurumsal bilgi yarışması.",
+      body: ["Parolla projesiyle aynı ekosistemde çalışan bu web tabanlı yarışma oyununda **uçtan uca (end-to-end)** geliştirme sorumluluğunu üstlendim.",
+             "**WebGL optimizasyonları**, **sunucu bağlantıları** ve **bot mekanikleri** tarafımdan geliştirildi. Kurumlar için özelleştirilebilir ve erişilebilir bir web çözümü sunar."],
+      role: "Unity Developer (end-to-end)", platform: "WebGL" },
+    en: { title: "Alfa Petek", kicker: "Corporate Quiz Game · WebGL",
+      short: "A web-based corporate quiz with bot opponents, running in the same ecosystem as Parolla.",
+      body: ["I owned **end-to-end** development of this web-based quiz game, which runs in the same ecosystem as Parolla.",
+             "I built the **WebGL optimizations**, **server connections** and **bot mechanics**, delivering a customizable and accessible web solution for organizations."],
+      role: "Unity Developer (end-to-end)", platform: "WebGL" }
+  },
+  {
+    slug: "wonder-kid-plague", accent: "var(--blue)", cats: ["game"], year: "2024",
+    media: { cover: "assets/projects/wonder-kid-plague/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    links: { youtube: "", itch: "" },
+    tags: ["Unity", "URP", "Enemy AI", "Level Design", "Game Jam"],
+    tr: { title: "Wonder Kid: Plague", kicker: "Game Jam · 3D Macera",
+      short: "'Beklenmedik Kahraman' temalı jam'de 1500'lerin atmosferinde geçen, URP ışıklandırmalı macera oyunu.",
+      body: ["**Wonder Kid: Plague**, 'Beklenmedik Kahraman' temalı Game Jam etkinliğinde geliştirdiğimiz, 1500'lü yılların atmosferini yansıtan bir macera oyunudur.",
+             "Projenin **Level Designer** ve **Mekanik Geliştiricisi** olarak zindan, mağara ve labirent tasarımlarını kurguladım. **URP ışıklandırma** teknikleriyle gerilimli bir atmosfer yaratırken, **düşman yapay zekâsı (Enemy AI)** ve savaş mekaniklerini kodladım."],
+      role: "Level Designer · Mekanik Geliştirici", platform: "PC" },
+    en: { title: "Wonder Kid: Plague", kicker: "Game Jam · 3D Adventure",
+      short: "An adventure game set in the 1500s with URP lighting, built for an 'Unexpected Hero' themed jam.",
+      body: ["**Wonder Kid: Plague** is an adventure game reflecting the atmosphere of the 1500s, built at a Game Jam themed 'Unexpected Hero'.",
+             "As **Level Designer** and **Mechanics Developer**, I designed the dungeon, cave and maze levels, used **URP lighting** to build a tense atmosphere, and coded the **enemy AI** and combat mechanics."],
+      role: "Level Designer · Mechanics Developer", platform: "PC" }
+  },
+  {
+    slug: "football-sim", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/football-sim/cover.jpg", gif: "", youtube: "", fit: "contain" },
+    links: { youtube: "" },
+    tags: ["Unity 2D", "Physics", "Collision", "Hyper-Casual"],
+    tr: { title: "Football Sim", kicker: "Physics Simulation Engine",
+      short: "Sosyal medya için viral içerik üretmek amacıyla geliştirdiğim fizik tabanlı simülasyon motoru.",
+      body: ["**Football Sim**, sosyal medya dinamiklerine uygun viral içerikler üretmek amacıyla geliştirdiğim **fizik tabanlı** bir simülasyon motorudur.",
+             "Unity'nin 2D fizik motorunu özelleştirerek **çarpışma testleri (collision detection)**, **momentum korunumlu sekme** mekanikleri ve görsel akıcılık üzerine algoritmalar geliştirdim. İçerik üretim aracı olarak çalışan proje, **Hyper-Casual** bir mobil oyuna dönüştürülme aşamasındadır."],
+      role: "Unity Developer", platform: "İçerik aracı → Mobil" },
+    en: { title: "Football Sim", kicker: "Physics Simulation Engine",
+      short: "A physics-based simulation engine built to generate viral content for social media.",
+      body: ["**Football Sim** is a **physics-based** simulation engine I built to produce viral content suited to social media.",
+             "By customizing Unity's 2D physics, I developed **collision detection**, **momentum-conserving bounce** mechanics and algorithms for visual smoothness. Currently a content-production tool, it is being turned into a **hyper-casual** mobile game."],
+      role: "Unity Developer", platform: "Content tool → Mobile" }
+  },
+  {
+    slug: "bouncy-ball", accent: "var(--blue)", cats: ["game"], year: "2025",
+    media: { cover: "assets/projects/bouncy-ball/cover.jpg", gif: "", youtube: "", fit: "contain" },
+    links: { youtube: "" },
+    tags: ["Unity 2D", "Game AI", "Physics", "Combat"],
+    tr: { title: "Bouncy Ball", kicker: "AI Combat Simulation",
+      short: "Otonom silah toplayan, rakibi takip edip nişan alan yapay zekâ karakterleriyle fizik tabanlı savaş simülasyonu.",
+      body: ["**Bouncy Ball**, viral içerik üretimi ekosisteminin bir parçası olarak tasarladığım fizik tabanlı bir savaş simülasyonudur.",
+             "Karakterlerin otonom olarak silah toplama, rakibi takip etme ve doğru açıyla nişan alma davranışlarını yöneten **yapay zekâ algoritmaları** geliştirdim. Football Sim'deki fizik motorunun üzerine **dinamik çarpışma ve hasar sistemleri** eklenerek mekanik derinlik artırıldı."],
+      role: "Unity Developer", platform: "İçerik aracı" },
+    en: { title: "Bouncy Ball", kicker: "AI Combat Simulation",
+      short: "A physics-based battle simulation with AI characters that autonomously collect weapons, chase and aim.",
+      body: ["**Bouncy Ball** is a physics-based battle simulation designed as part of the same viral-content ecosystem.",
+             "I developed the **AI algorithms** that drive characters to autonomously collect weapons, chase opponents and aim at the right angle. **Dynamic collision and damage systems** were added on top of the Football Sim physics engine for more mechanical depth."],
+      role: "Unity Developer", platform: "Content tool" }
+  },
+  {
+    slug: "crazy-runner", accent: "var(--blue)", cats: ["game"], year: "2024",
+    media: { cover: "assets/projects/crazy-runner/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    links: { youtube: "" },
+    tags: ["Unity 3D", "Object Pooling", "Procedural Generation", "Mobile"],
+    tr: { title: "Crazy Runner", kicker: "3D Endless Runner",
+      short: "Object Pooling ve prosedürel üretimle optimize edilmiş 3D mobil sonsuz koşu oyunu.",
+      body: ["**Crazy Runner**, sonsuz koşu (Endless Runner) türünün mekaniklerini ve optimizasyon tekniklerini uygulamak üzere geliştirdiğim 3D mobil oyun projesidir.",
+             "Projede **Memory Management** ve performans için **Object Pooling** tasarım desenini kullandım. Yol ve engellerin rastgele ama oynanabilir bir düzende oluşmasını sağlayan **Procedural Generation** algoritmaları C# ile kodlandı."],
+      role: "Unity Developer", platform: "Mobil" },
+    en: { title: "Crazy Runner", kicker: "3D Endless Runner",
+      short: "A 3D mobile endless runner optimized with Object Pooling and procedural generation.",
+      body: ["**Crazy Runner** is a 3D mobile game I built to apply the mechanics and optimization techniques of the endless-runner genre.",
+             "I used the **Object Pooling** pattern for **memory management** and performance, and wrote **procedural generation** algorithms in C# so roads and obstacles spawn randomly yet stay playable."],
+      role: "Unity Developer", platform: "Mobile" }
+  },
+  {
+    slug: "platformer-2d", accent: "var(--blue)", cats: ["game"], year: "2023",
+    media: { cover: "assets/projects/platformer-2d/cover.jpg", gif: "", youtube: "", fit: "cover" },
+    links: { youtube: "" },
+    tags: ["Unity 2D", "Raycast", "Character Controller"],
+    tr: { title: "2D Platformer", kicker: "Mechanics Prototype",
+      short: "Unity 2D fizik motoru ve karakter kinematiği üzerine temel oyun programlama prensipleri çalışması.",
+      body: ["Classic 2D Platformer, Unity 2D fizik motoru ve karakter kinematiği üzerine yaptığım bir mekanik çalışmasıdır.",
+             "Projede **Raycast tabanlı zemin algılama (Ground Detection)**, **toplanabilir obje (Collectibles)** mantığı ve **UI skor takibi** gibi temel oyun programlama prensiplerini uyguladım."],
+      role: "Unity Developer", platform: "PC" },
+    en: { title: "2D Platformer", kicker: "Mechanics Prototype",
+      short: "A study of core game-programming principles on Unity's 2D physics and character kinematics.",
+      body: ["This classic 2D platformer is a mechanics study on Unity's 2D physics engine and character kinematics.",
+             "I implemented core principles such as **raycast-based ground detection**, **collectibles** logic and **UI score tracking**."],
+      role: "Unity Developer", platform: "PC" }
+  }
+];
+
+/* =====================================================================
+   ARAYÜZ METİNLERİ (TR / EN)
+   ===================================================================== */
+const I18N = {
+  tr: {
+    "nav.home":"Giriş","nav.edu":"Eğitim","nav.exp":"Profesyonel Deneyim","nav.projects":"Projeler","nav.skills":"Yetkinlikler","nav.awards":"Başarılar & Sertifikalar","nav.contact":"İletişim",
+    "hero.eyebrow":"Karabük Üniversitesi · Bilgisayar Mühendisliği","hero.role":"Oyun Geliştirme · Oyunlaştırma · Bilgisayarlı Görü",
+    "hero.bio":"Unity ve C# ile 2 yılı aşkın süredir oyun projeleri geliştiriyorum. Odak noktam; temiz kod mimarisiyle çalışan, optimize edilmiş ve ölçeklenebilir oyun mekanikleri tasarlamak. Son dönemde bu deneyimi bilgisayarlı görü ve veri bilimiyle birleştirerek web kamerasıyla oynanan terapi oyunları ve mekansal karar destek sistemleri geliştiriyorum.",
+    "hero.availT":"2027 Bahar Dönemi İş Yeri Eğitimi için hazırım",
+    "hero.availD":"4 ay · Tam zamanlı · SGK primleri üniversitem tarafından karşılanır",
+    "hero.ctaProjects":"Projeleri İncele","hero.ctaMail":"E-posta Gönder","hero.ctaCv":"CV İndir",
+    "facts.gpa":"GNO / 4.00","facts.grad":"Haziran mezuniyet","facts.yr":"yıl","facts.miu":"Miu Games deneyimi","facts.jam":"KBU Game Jam 26",
+    "edu.uniT":"Karabük Üniversitesi · Bilgisayar Mühendisliği (Lisans)","edu.uniW":"2022 – Halen · 4. Sınıf · Mezuniyet: Haziran 2027",
+    "edu.uni1":"Veri Yapıları, Algoritmalar, Nesne Yönelimli Programlama (OOP) ve Yazılım Mimarisi dersleriyle güçlü bir teorik altyapı.",
+    "edu.uni2":"<strong>TÜBİTAK 2209-A</strong> kapsamında oyunlaştırılmış pediatrik telerehabilitasyon projesi.",
+    "edu.gT":"Google Oyun ve Uygulama Akademisi","edu.gW":"Unity Oyun Geliştirme & Girişimcilik Eğitimi · 2023 – 2024",
+    "edu.g1":"Unity ve C# üzerine 9 aylık, 400+ saatlik yoğun teknik eğitim programı başarıyla tamamlandı.",
+    "edu.g2":"Google & Girişimcilik Vakfı ortaklığındaki Ideathon ve Game Jam etkinliklerinde proje geliştirme ve takım çalışması.",
+    "edu.g3":"Yapay zekâ destekli oyun prototipleme süreçlerinde uygulama geliştirme.",
+    "edu.btkT":"BTK Akademi · Python Sertifikası","edu.btkD":"Python ile programlama temelleri; bilgisayarlı görü ve veri projelerimin dayanağı.",
+    "exp.when":"Aralık 2024 – Aralık 2025 · 1 yıl · Unity & Node.js",
+    "exp.b1":"<strong>Çoklu Platform Geliştirme:</strong> Mobil (iOS/Android), WebGL ve PC (Steam) platformlarında yayınlanan 4 farklı ticari projenin uçtan uca geliştirme süreçlerinde görev aldım.",
+    "exp.b2":"<strong>Full-Stack Oyunlaştırma Çözümleri:</strong> Şirketler için geliştirilen kurumsal oyunlarda (Parolla, Alfa Petek); Unity oyun istemcisinin yanı sıra <strong>Node.js backend</strong>, <strong>veritabanı</strong> ve <strong>web admin paneli</strong> altyapılarını sıfırdan kurdum.",
+    "exp.b3":"<strong>Teknik Araç & Editör Geliştirme:</strong> Oyun üretim hızını artırmak için özel <strong>Level Editörleri</strong> (War Sort) ve otonom karar veren NPC (bot) algoritmalarını kurumsal projelere entegre ettim.",
+    "exp.ref":"Referans","exp.ref1":"Kurucu Ortak, Miu Games Studio · Kurucu, Aron Technology","exp.ref2":"İletişim bilgisi talep üzerine paylaşılır.","exp.li":"LinkedIn Profili",
+    "proj.sub":"Kartlara tıklayarak detayları, oynanış videolarını ve bağlantıları görebilirsiniz.",
+    "f.all":"Tümü","f.game":"Oyun & Unity","f.ai":"AI, Görüntü İşleme & Veri",
+    "p.new":"Yeni","p.dev":"Geliştirme Aşamasında","p.status":"Durum","p.award":"1.'lik Ödülü","p.details":"Detaylar","p.soon":"Medya yakında","p.role":"Rol","p.platform":"Platform","p.year":"Yıl","p.tech":"Teknolojiler",
+    "l.live":"Canlı Uygulama","l.appstore":"App Store","l.playstore":"Google Play","l.steam":"Steam","l.itch":"itch.io","l.youtube":"Video","l.github":"GitHub","l.web":"Demo",
+    "sk.game":"Oyun Geliştirme","sk.web":"Backend & Web","sk.ai":"AI, Görüntü İşleme & Veri","sk.eng":"Yazılım Prensipleri & Yayın","sk.db":"Veritabanı","sk.spatial":"Mekansal Analiz",
+    "tl.jamT":"KBU Game Jam 26 · Birincilik Ödülü","tl.jamD":"“The Mystery of Souls” ile 3 kişilik ekipte, 48 saatte · Unity Developer & Game Designer",
+    "tl.tubT":"TÜBİTAK 2209-A Araştırma Projesi","tl.tubD":"Oyunlaştırılmış Pediatrik Telerehabilitasyon Sistemi · MediaPipe + OpenCV + Unity · Geliştirme aşamasında",
+    "tl.bugT":"BugMan · Solo Mobil Oyun","tl.bugD":"Google Play için imzalı AAB derlemesi ve canlı AdMob entegrasyonu",
+    "tl.miuT":"Miu Games · Unity Game Developer","tl.miuD":"iOS, Android, WebGL ve Steam'de 4 ticari proje",
+    "tl.gT":"Google Oyun ve Uygulama Akademisi","tl.gD":"9 ay · 400+ saat Unity & C# eğitimi · Game Jam ve Ideathon",
+    "tl.certYr":"Sertifika","tl.btkT":"BTK Akademi · Python Sertifikası","tl.btkD":"Python programlama temelleri",
+    "ct.title":"Birlikte<br>Çalışalım","ct.lead":"Vakit ayırıp incelediğiniz için teşekkür ederim. Projelerinizde değer yaratmak ve ekibinizin bir parçası olmak için hazırım.",
+    "ct.mail":"E-posta (kopyalamak için tıkla)","ct.phone":"Telefon",
+    "ct.iye":"<strong>İş Yeri Eğitimi:</strong> 2027 Bahar Dönemi boyunca 4 ay tam zamanlı çalışabilirim. Zorunlu eğitim kapsamında SGK primlerim üniversitem tarafından karşılanır.",
+    "ft":"Unity & C# ile tasarlanan oyunlar, web için de özenle.","copied":"E-posta adresi kopyalandı ✓","close":"Kapat","menu":"Menü"
+  },
+  en: {
+    "nav.home":"Home","nav.edu":"Education","nav.exp":"Professional Experience","nav.projects":"Projects","nav.skills":"Skills","nav.awards":"Awards & Certificates","nav.contact":"Contact",
+    "hero.eyebrow":"Karabük University · Computer Engineering","hero.role":"Game Development · Gamification · Computer Vision",
+    "hero.bio":"I've been building games with Unity and C# for over 2 years. My focus is designing optimized, scalable game mechanics on a clean code architecture. Lately I've been combining that experience with computer vision and data science — building webcam-controlled therapy games and spatial decision support systems.",
+    "hero.availT":"Available for a Spring 2027 internship",
+    "hero.availD":"4 months · Full-time · Mandatory internship — social security (SGK) covered by my university",
+    "hero.ctaProjects":"View Projects","hero.ctaMail":"Send an Email","hero.ctaCv":"Download CV",
+    "facts.gpa":"GPA / 4.00","facts.grad":"June graduation","facts.yr":"yr","facts.miu":"at Miu Games","facts.jam":"KBU Game Jam 26",
+    "edu.uniT":"Karabük University · B.Sc. Computer Engineering","edu.uniW":"2022 – Present · Senior (4th year) · Graduation: June 2027",
+    "edu.uni1":"Strong theoretical foundation through Data Structures, Algorithms, Object-Oriented Programming (OOP) and Software Architecture courses.",
+    "edu.uni2":"Gamified pediatric telerehabilitation project funded under <strong>TÜBİTAK 2209-A</strong>.",
+    "edu.gT":"Google Game & App Academy","edu.gW":"Unity Game Development & Entrepreneurship Program · 2023 – 2024",
+    "edu.g1":"Completed an intensive 9-month, 400+ hour technical program on Unity and C#.",
+    "edu.g2":"Project development and teamwork at Ideathon and Game Jam events run by Google and the Entrepreneurship Foundation.",
+    "edu.g3":"Hands-on development in AI-assisted game prototyping workflows.",
+    "edu.btkT":"BTK Academy · Python Certificate","edu.btkD":"Python programming fundamentals — the basis of my computer vision and data projects.",
+    "exp.when":"December 2024 – December 2025 · 1 year · Unity & Node.js",
+    "exp.b1":"<strong>Multi-platform development:</strong> Worked end-to-end on 4 commercial projects shipped on mobile (iOS/Android), WebGL and PC (Steam).",
+    "exp.b2":"<strong>Full-stack gamification:</strong> For corporate games (Parolla, Alfa Petek) I built the <strong>Node.js backend</strong>, <strong>database</strong> and <strong>web admin panel</strong> from scratch alongside the Unity client.",
+    "exp.b3":"<strong>Tools & editors:</strong> Built custom <strong>level editors</strong> (War Sort) to speed up production and integrated autonomous NPC (bot) decision algorithms into corporate projects.",
+    "exp.ref":"Reference","exp.ref1":"Co-founder, Miu Games Studio · Founder, Aron Technology","exp.ref2":"Contact details available on request.","exp.li":"LinkedIn Profile",
+    "proj.sub":"Click a card to see details, gameplay videos and links.",
+    "f.all":"All","f.game":"Games & Unity","f.ai":"AI, Computer Vision & Data",
+    "p.new":"New","p.dev":"In Development","p.status":"Status","p.award":"1st Place","p.details":"Details","p.soon":"Media coming soon","p.role":"Role","p.platform":"Platform","p.year":"Year","p.tech":"Tech",
+    "l.live":"Live Demo","l.appstore":"App Store","l.playstore":"Google Play","l.steam":"Steam","l.itch":"itch.io","l.youtube":"Video","l.github":"GitHub","l.web":"Demo",
+    "sk.game":"Game Development","sk.web":"Backend & Web","sk.ai":"AI, Computer Vision & Data","sk.eng":"Engineering Principles & Shipping","sk.db":"Databases","sk.spatial":"Spatial Analysis",
+    "tl.jamT":"KBU Game Jam 26 · First Place","tl.jamD":"“The Mystery of Souls” — team of 3, 48 hours · Unity Developer & Game Designer",
+    "tl.tubT":"TÜBİTAK 2209-A Research Project","tl.tubD":"Gamified Pediatric Telerehabilitation System · MediaPipe + OpenCV + Unity · In development",
+    "tl.bugT":"BugMan · Solo Mobile Game","tl.bugD":"Signed AAB build for Google Play with live AdMob integration",
+    "tl.miuT":"Miu Games · Unity Game Developer","tl.miuD":"4 commercial projects across iOS, Android, WebGL and Steam",
+    "tl.gT":"Google Game & App Academy","tl.gD":"9 months · 400+ hours of Unity & C# · Game Jams and Ideathon",
+    "tl.certYr":"Certificate","tl.btkT":"BTK Academy · Python Certificate","tl.btkD":"Python programming fundamentals",
+    "ct.title":"Let's Work<br>Together","ct.lead":"Thank you for taking the time to look through my work. I'm ready to create value on your projects and become part of your team.",
+    "ct.mail":"Email (click to copy)","ct.phone":"Phone",
+    "ct.iye":"<strong>Internship:</strong> I'm available full-time for 4 months during the Spring 2027 semester. As this is a mandatory internship, my social security (SGK) contributions are covered by my university.",
+    "ft":"Games built with Unity & C# — and a website built with the same care.","copied":"Email address copied ✓","close":"Close","menu":"Menu"
+  }
+};
+
+const SECTIONS = [
+  { id: "top", key: "nav.home", num: "00" }, { id: "egitim", key: "nav.edu", num: "01" }, { id: "deneyim", key: "nav.exp", num: "02" },
+  { id: "projeler", key: "nav.projects", num: "03" }, { id: "yetkinlikler", key: "nav.skills", num: "04" },
+  { id: "basarilar", key: "nav.awards", num: "05" }, { id: "iletisim", key: "nav.contact", num: "06" }
+];
+const LINK_ICONS = { live: "i-ext", appstore: "i-bag", playstore: "i-bag", steam: "i-pad", itch: "i-pad", youtube: "i-play", github: "i-code", web: "i-ext" };
+
+/* =====================================================================
+   Uygulama
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+let lang = "tr", filter = "all";
+const t = k => (I18N[lang] && I18N[lang][k]) ?? I18N.tr[k] ?? k;
+const md = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const initials = s => s.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+function safeStore(get, key, val) {
+  try { return get ? localStorage.getItem(key) : localStorage.setItem(key, val); } catch (e) { return null; }
+}
+
+/* ---- Dil ---- */
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("#mClose").setAttribute("aria-label", t("close"));
+  $("#menuBtn").setAttribute("aria-label", t("menu"));
+  buildNav(); buildFilters(); renderProjects();
+  if ($("#modal").open && current) openModal(current, true);
+  safeStore(false, "lang", lang);
+}
+
+/* ---- Gezinme ---- */
+function buildNav() {
+  $("#railList").innerHTML = SECTIONS.map(s =>
+    `<li><a href="#${s.id}" data-sec="${s.id}"><span aria-hidden="true">${s.num}</span><span class="lbl">${esc(t(s.key))}</span></a></li>`).join("");
+  $("#sheetList").innerHTML = SECTIONS.map(s =>
+    `<a href="#${s.id}"><span>${s.num}</span>${esc(t(s.key))}</a>`).join("");
+  setActive(activeId);
+}
+let activeId = "top";
+function setActive(id) {
+  activeId = id;
+  $$("#railList a").forEach(a => a.classList.toggle("active", a.dataset.sec === id));
+  const sec = document.getElementById(id);
+  if (sec) $("#rail").style.setProperty("--accent", sec.dataset.accent || "var(--blue)");
+}
+
+/* ---- Filtreler ---- */
+function buildFilters() {
+  const count = c => c === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cats.includes(c)).length;
+  $("#filters").innerHTML = [["all", "f.all"], ["game", "f.game"], ["ai", "f.ai"]].map(([c, k]) =>
+    `<button type="button" role="tab" data-f="${c}" aria-selected="${c === filter}">${esc(t(k))}<span class="n">${count(c)}</span></button>`).join("");
+}
+
+/* ---- Proje kartları ---- */
+function mediaHTML(p, d, big = false) {
+  const m = p.media || {};
+  const ph = `<div class="ph"><div><b>${esc(d.title)}</b><small>${esc(t("p.soon"))}</small></div></div>`;
+  if (!m.cover) return ph;
+  const bg = m.fit === "contain" ? `<div class="bg" style="background-image:url('${esc(m.cover)}')"></div>` : "";
+  return `${bg}<img src="${esc(m.cover)}" alt="${esc(d.title)}" loading="${big ? "eager" : "lazy"}" data-ph="1">`;
+}
+function linksHTML(p) {
+  return Object.entries(p.links || {}).filter(([, u]) => u).map(([k, u]) =>
+    `<a class="lnk${k === "live" ? " live" : ""}" href="${esc(u)}" target="_blank" rel="noopener"><svg><use href="#${LINK_ICONS[k] || "i-ext"}"/></svg>${esc(t("l." + k))}</a>`).join("");
+}
+function renderProjects() {
+  $("#grid").innerHTML = PROJECTS.map((p, i) => {
+    const d = p[lang] || p.tr;
+    const hasVideo = !!(p.media && p.media.youtube);
+    return `<article class="pcard reveal in ${filter === "all" || p.cats.includes(filter) ? "" : "hide"}" style="--accent:${p.accent}" data-i="${i}">
+      <div class="pnum">${String(i + 1).padStart(2, "0")}</div>
+      <div class="badges">${p.isNew ? `<span class="badge new">${esc(t("p.new"))}</span>` : ""}${p.inDev ? `<span class="badge dev"><i></i>${esc(t("p.dev"))}</span>` : ""}${p.award ? `<span class="badge award">🏆 ${esc(t("p.award"))}</span>` : ""}</div>
+      <div class="media ${p.media && p.media.fit === "contain" ? "contain" : ""}" data-open="${i}" role="button" tabindex="-1" aria-label="${esc(d.title)}">${mediaHTML(p, d)}${hasVideo ? `<span class="play"><svg><use href="#i-play"/></svg></span>` : ""}</div>
+      <div class="pbody">
+        <div class="kicker">${esc(d.kicker)} · ${esc(p.year)}</div>
+        <h3>${esc(d.title)}</h3>
+        <p>${esc(d.short)}</p>
+        <div class="tags">${p.tags.slice(0, 5).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
+        <div class="pfoot"><div class="links">${linksHTML(p)}</div>
+          <button class="more" type="button" data-open="${i}">${esc(t("p.details"))}<svg width="16" height="16"><use href="#i-arrow"/></svg></button></div>
+      </div></article>`;
+  }).join("");
+  fixBrokenImages($("#grid"));
+}
+// Görsel dosyası henüz eklenmemişse (404) şık bir yer tutucu göster
+function fixBrokenImages(root) {
+  $$("img[data-ph]", root).forEach(img => {
+    const swap = () => {
+      const box = img.parentElement; const p = PROJECTS[+(box.closest("[data-i]")?.dataset.i ?? current)]; if (!p) return;
+      const d = p[lang] || p.tr;
+      box.classList.remove("contain"); box.querySelector(".bg")?.remove();
+      img.outerHTML = `<div class="ph"><div><b>${esc(d.title)}</b><small>${esc(t("p.soon"))}</small></div></div>`;
+    };
+    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener("error", swap, { once: true });
+  });
+}
+
+/* ---- Detay penceresi ---- */
+let current = null;
+function openModal(i, rerender = false) {
+  current = i;
+  const p = PROJECTS[i], d = p[lang] || p.tr, m = p.media || {};
+  const frames = [];
+  if (m.youtube) frames.push(`<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.youtube)}?rel=0" title="${esc(d.title)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);
+  if (m.cover) frames.push(`<div class="frame"><img src="${esc(m.cover)}" alt="${esc(d.title)}" data-hide="1"></div>`);
+  if (m.gif) frames.push(`<div class="frame"><img src="${esc(m.gif)}" alt="${esc(d.title)} – gameplay" data-hide="1"></div>`);
+  (m.gallery || []).forEach(g => frames.push(`<div class="frame"><img src="${esc(g)}" alt="${esc(d.title)}" loading="lazy" data-hide="1"></div>`));
+  const ph = `<div class="ph"><div><b>${esc(d.title)}</b><small>${esc(t("p.soon"))}</small></div></div>`;
+  $("#mBody").innerHTML = `
+    <div class="mmedia" style="--accent:${p.accent}">${frames.join("") || ph}</div>
+    <div class="mtext" style="--accent:${p.accent}">
+      <div class="kicker">${esc(d.kicker)}</div>
+      <h3 id="mTitle">${esc(d.title)}</h3>
+      ${d.body.map(x => `<p>${md(x)}</p>`).join("")}
+      <dl class="meta"><dt>${esc(t("p.role"))}</dt><dd>${esc(d.role)}</dd><dt>${esc(t("p.platform"))}</dt><dd>${esc(d.platform)}</dd><dt>${esc(t("p.year"))}</dt><dd>${esc(p.year)}</dd>${p.inDev ? `<dt>${esc(t("p.status"))}</dt><dd><span class="badge dev inline"><i></i>${esc(t("p.dev"))}</span></dd>` : ""}</dl>
+      <div class="tags">${p.tags.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
+      <div class="links" style="margin-top:18px">${linksHTML(p)}</div>
+    </div>`;
+  // Eksik medya dosyalarını sessizce gizle; hiçbiri yoksa yer tutucu göster
+  const box = $(".mmedia", $("#mBody"));
+  $$("img[data-hide]", box).forEach(img => {
+    const drop = () => { img.closest(".frame").remove(); if (!box.querySelector(".frame")) box.innerHTML = ph; };
+    if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener("error", drop, { once: true });
+  });
+  if (!rerender) { $("#modal").showModal(); $("#mClose").focus(); }
+}
+function closeModal() { $("#modal").close(); $("#mBody").innerHTML = ""; current = null; }
+
+/* ---- Olaylar ---- */
+document.addEventListener("click", e => {
+  const lb = e.target.closest(".lang button"); if (lb) return applyLang(lb.dataset.lang);
+  const fb = e.target.closest("#filters button");
+  if (fb) { filter = fb.dataset.f; $$("#filters button").forEach(b => b.setAttribute("aria-selected", String(b === fb)));
+            $$(".pcard").forEach(c => c.classList.toggle("hide", !(filter === "all" || PROJECTS[+c.dataset.i].cats.includes(filter)))); return; }
+  const op = e.target.closest("[data-open]"); if (op) return openModal(+op.dataset.open);
+  if (e.target.closest("#sheet a") || e.target.id === "sheet") { $("#sheet").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+});
+$("#menuBtn").addEventListener("click", () => { const o = $("#sheet").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", String(o)); });
+$("#mClose").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e => { if (e.target === $("#modal")) closeModal(); });
+$("#modal").addEventListener("cancel", e => { e.preventDefault(); closeModal(); });
+$("#mailItem").addEventListener("click", async e => {
+  if (!navigator.clipboard) return;            // pano yoksa mailto normal çalışır
+  e.preventDefault();
+  try { await navigator.clipboard.writeText("lutfullahsener06@gmail.com"); toast(t("copied")); }
+  catch (err) { location.href = "mailto:lutfullahsener06@gmail.com"; }
+});
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+addEventListener("scroll", () => $("#topbar").classList.toggle("scrolled", scrollY > 20), { passive: true });
+
+/* ---- Bölüm takibi + görünme animasyonu ---- */
+const secObs = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+SECTIONS.forEach(s => { const el = document.getElementById(s.id); if (el) secObs.observe(el); });
+const revObs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); $$(".bar i", en.target).forEach(b => b.style.width = b.dataset.w + "%"); revObs.unobserve(en.target); }
+}), { threshold: .12 });
+$$(".reveal").forEach(el => revObs.observe(el));
+
+/* ---- CV dosyası varsa butonu göster (GitHub Pages'te çalışır) ---- */
+fetch("assets/cv/Lutfullah_Sener_CV.pdf", { method: "HEAD" }).then(r => { if (r.ok) $("#cvBtn").hidden = false; }).catch(() => {});
+
+/* ---- Başlat: ?lang=en > kayıtlı tercih > Türkçe ---- */
+$("#yr").textContent = new Date().getFullYear();
+const qs = new URLSearchParams(location.search).get("lang");
+applyLang(qs === "en" || qs === "tr" ? qs : (safeStore(true, "lang") === "en" ? "en" : "tr"));
+</script>
+</body>
+</html>
